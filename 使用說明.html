@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資料共享 使用說明</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#e3e6ea;--text:#1d2329;--muted:#6b7480;--accent:#2563eb;--ok:#15803d;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:26px 22px 20px}
+header .wrap,main{max-width:860px;margin:0 auto}
+h1{margin:0 0 6px;font-size:26px}
+.lead{color:var(--muted);margin:0}
+main{padding:22px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.num{background:var(--accent);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+ol,ul{margin:0;padding-left:22px}li{margin:6px 0}
+.file{font-family:Consolas,monospace;background:#eef2f7;border-radius:5px;padding:1px 6px;font-size:14px}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#f9fafb;text-align:center;flex:1;min-width:150px}
+.box b{display:block}.box span{color:var(--muted);font-size:13px}
+.arrow{color:var(--accent);font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;width:1%}
+.note{border-left:4px solid var(--warn);background:#fffbeb;padding:10px 14px;border-radius:6px;margin-top:12px;font-size:15px}
+.ok{border-left-color:var(--ok);background:#f0fdf4}
+.tag{font-size:12px;border-radius:6px;padding:2px 7px}.tag.new{background:#dbeafe;color:var(--accent)}.tag.have{background:#dcfce7;color:var(--ok)}
+</style></head><body>
+<header><div class="wrap">
+<h1>📂 資料共享 使用說明</h1>
+<p class="lead">同一個房間、同一台路由器的電腦互傳檔案。每台電腦有一個「共享資料夾」，檔案丟進去，其他電腦會自動下載到自己的「收到的檔案」。</p>
+</div></header>
+<main>
+
+<div class="card">
+<h2>運作方式</h2>
+<div class="flow">
+<div class="box"><b>電腦 1</b><span>把檔案丟進「共享資料夾」</span></div>
+<div class="arrow">➜</div>
+<div class="box"><b>電腦 2、3</b><span>幾秒內發現新檔案</span></div>
+<div class="arrow">➜</div>
+<div class="box"><b>自動下載</b><span>存到自己的「收到的檔案」</span></div>
+</div>
+</div>
+
+<div class="card">
+<h2><span class="num">1</span>第一台電腦（只做一次）</h2>
+<ol>
+<li>雙擊 <span class="file">首次設定.bat</span></li>
+<li>跳出「是否允許變更」視窗時，按 <b>是</b>（這是開防火牆，只開放給同一個區域網路）。</li>
+<li>問要不要開機自動執行時，建議按 <b>Y</b>。</li>
+<li>輸入「房間密碼」，例如 <span class="file">home123</span>。三台要用同一組。</li>
+<li>完成後資料共享會常駐在右下角工作列（📂 資料夾圖示），不會有黑色視窗。桌面也會多一個「資料共享」捷徑。</li>
+</ol>
+</div>
+
+<div class="card">
+<h2><span class="num">2</span>另外兩台電腦</h2>
+<ol>
+<li>把整個 <span class="file">Date Share</span> 資料夾複製過去（用 USB 隨身碟即可）。密碼存在 <span class="file">config.json</span> 裡，會一起帶過去，不用再輸入。</li>
+<li>在那台電腦雙擊 <span class="file">首次設定.bat</span>，步驟同上。</li>
+<li>幾秒內，三台的網頁上就會互相看到對方。</li>
+</ol>
+<div class="note ok">複製前可以先清空「共享資料夾」和「收到的檔案」裡的東西，免得帶到別台。</div>
+</div>
+
+<div class="card">
+<h2><span class="num">3</span>每天怎麼用</h2>
+<ul>
+<li><b>要給別人：</b>把檔案或整個資料夾丟進自己的「共享資料夾」。</li>
+<li><b>要拿別人的：</b>不用做任何事。別台的新檔案會自動下載到你的「收到的檔案」，網頁上方的按鈕可以直接打開它。</li>
+<li><b>不想自動下載：</b>取消網頁右上角的「自動下載新檔案」，之後就改成在網頁上按「下載」才抓。</li>
+<li>你刪掉「收到的檔案」裡的檔案，它不會再被自動抓回來。想要的話，在網頁上按「再下載」。</li>
+<li>正在複製進共享資料夾的大檔案，會等它複製完、穩定幾秒後才開始傳。</li>
+<li>新出現的檔案會標 <span class="tag new">新</span>，下載過的會標 <span class="tag have">已下載</span>。</li>
+<li>同名檔案不會被蓋掉，會自動存成「檔名 (2).副檔名」。</li>
+<li>在自己的共享資料夾刪掉檔案，只是別人看不到了，不會刪掉別人已下載的那份。</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>右下角工作列圖示</h2>
+<ul>
+<li><b>雙擊圖示：</b>打開資料共享網頁。</li>
+<li><b>按右鍵：</b>打開共享資料夾、打開收到的檔案、開關自動下載、結束資料共享。</li>
+<li>收到新檔案時，右下角會跳出通知，點通知就會打開「收到的檔案」。</li>
+<li>看不到圖示時，按工作列右下角的「^」，可以把它拖到外面固定顯示。</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>自選資料夾位置</h2>
+<p style="margin:0">共享資料夾和收到的檔案，預設都在 <span class="file">Date Share</span> 裡。想換到別的地方（例如 D 槽或桌面）：</p>
+<ol>
+<li>打開「資料共享」網頁，捲到下方的「資料夾位置」。</li>
+<li>按旁邊的「更換…」，在跳出的視窗選一個資料夾（也可以按「建立新資料夾」）。</li>
+<li>馬上生效，下次開機也會記住。原本資料夾裡的檔案不會被搬走或刪除。</li>
+</ol>
+<div class="note">兩個資料夾不能選同一個，也不能放在彼此裡面。選資料夾的視窗如果沒出現，看一下工作列，可能被瀏覽器擋在後面。</div>
+</div>
+
+<div class="card">
+<h2>資料夾裡的檔案</h2>
+<table>
+<tr><td><span class="file">首次設定.bat</span></td><td>防火牆、桌面捷徑、開機自動執行（每台做一次）</td></tr>
+<tr><td><span class="file">啟動資料共享.bat</span></td><td>手動啟動（跟桌面捷徑一樣），會常駐在右下角工作列。</td></tr>
+<tr><td><span class="file">停止資料共享.bat</span></td><td>停止資料共享（也可以在工作列圖示按右鍵選「結束」）</td></tr>
+<tr><td><span class="file">config.json</span></td><td>設定檔，可用記事本修改：<br><b>name</b> 這台顯示的名稱（空白就用電腦名稱）<br><b>password</b> 房間密碼，三台要一樣<br><b>port</b> 網頁連接埠，預設 8765</td></tr>
+<tr><td><span class="file">共享資料夾</span></td><td>放要給別人的檔案（位置可在網頁上更換）</td></tr>
+<tr><td><span class="file">收到的檔案</span></td><td>從別台下載的檔案會存在這裡（位置可在網頁上更換）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>找不到其他電腦時</h2>
+<ol>
+<li>三台是否連同一台路由器或 Wi-Fi？訪客網路通常會讓電腦互相隔離。</li>
+<li>三台的房間密碼是否一樣？密碼不同的電腦會顯示成橘色並提示。</li>
+<li>每台都執行過 <span class="file">首次設定.bat</span> 嗎？（防火牆要開）</li>
+<li>還是不行：在網頁最下面輸入對方的 IP，按「加入」。對方的 IP 顯示在對方網頁的最上面。</li>
+<li>如果裝了有自己防火牆的防毒軟體（例如 Norton、McAfee），要允許 PowerShell，或開放連接埠 8765、8766。</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>安全性</h2>
+<ul>
+<li>只有輸入相同房間密碼的電腦，才能看到和下載你的檔案。</li>
+<li>網頁只能在自己這台電腦打開，別人無法透過網頁操作你的電腦。</li>
+<li>防火牆只開放給同一個區域網路的電腦。</li>
+</ul>
+<div class="note">傳輸沒有加密，適合在家裡或辦公室自己的網路使用，不建議在咖啡廳等公共 Wi-Fi 使用。</div>
+</div>
+
+</main></body></html>

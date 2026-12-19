@@ -1,0 +1,5 @@
+# Windows 檔案保持原樣（CRLF、UTF-8 BOM），避免換行被改掉
+*.ps1 -text
+*.bat -text
+*.txt -text
+*.html -text
